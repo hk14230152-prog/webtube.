@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+
+<title>Settings - WebTube AI</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<style>
+
+.page{
+    margin-left:230px;
+    padding:35px;
+    max-width:1000px;
+}
+
+.settings-header{
+    margin-bottom:25px;
+}
+
+.settings-header h1{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.settings-header p{
+    color:#777;
+}
+
+.settings-box{
+    background:#080808;
+    border:1px solid #292929;
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.setting{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 22px;
+    border-bottom:1px solid #292929;
+}
+
+.setting:last-child{
+    border-bottom:0;
+}
+
+.setting-left h3{
+    font-size:16px;
+    margin-bottom:5px;
+}
+
+.setting-left p{
+    color:#777;
+    font-size:13px;
+}
+
+.setting select{
+    background:#111;
+    color:#fff;
+    border:1px solid #444;
+    padding:10px 15px;
+    border-radius:8px;
+    outline:none;
+}
+
+.switch{
+    appearance:none;
+    width:50px;
+    height:27px;
+    background:#444;
+    border-radius:30px;
+    position:relative;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.switch:before{
+    content:"";
+    position:absolute;
+    width:21px;
+    height:21px;
+    background:#fff;
+    border-radius:50%;
+    left:3px;
+    top:3px;
+    transition:.25s;
+}
+
+.switch:checked{
+    background:#fff;
+}
+
+.switch:checked:before{
+    left:26px;
+    background:#000;
+}
+
+.account-box{
+    margin-top:20px;
+    background:#080808;
+    border:1px solid #292929;
+    border-radius:16px;
+    padding:22px;
+}
+
+.account-box h2{
+    margin-bottom:18px;
+}
+
+.account-button{
+    background:#fff;
+    color:#000;
+    border:0;
+    padding:11px 18px;
+    border-radius:22px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-right:8px;
+}
+
+@media(max-width:850px){
+
+.page{
+    margin-left:65px;
+    padding:20px;
+}
+
+}
+
+@media(max-width:600px){
+
+.setting{
+    gap:15px;
+}
+
+.setting-left h3{
+    font-size:14px;
+}
+
+.setting-left p{
+    font-size:11px;
+}
+
+}
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="topbar">
+
+
+<a href="index.html"
+class="logo">
+
+<span class="logo-mark">
+▶
+</span>
+
+WebTube
+
+</a>
+
+
+<div class="search">
+
+<input
+placeholder="Search">
+
+<button
+onclick="location.href='index.html'">
+
+⌕
+
+</button>
+
+</div>
+
+
+<div class="top-buttons">
+
+<button
+class="circle"
+onclick="notify()">
+
+♧
+
+</button>
+
+
+<a
+href="settings.html"
+class="circle">
+
+●
+
+</a>
+
+</div>
+
+</header>
+
+
+
+<aside class="sidebar">
+
+
+<a href="index.html"
+class="nav">
+
+<span>⌂</span>
+<b>Home</b>
+
+</a>
+
+
+<a href="shorts.html"
+class="nav">
+
+<span>▷</span>
+<b>Shorts</b>
+
+</a>
+
+
+<a href="history.html"
+class="nav">
+
+<span>◷</span>
+<b>History</b>
+
+</a>
+
+
+<a href="downloads.html"
+class="nav">
+
+<span>↓</span>
+<b>Downloads</b>
+
+</a>
+
+
+<a href="settings.html"
+class="nav active">
+
+<span>⚙</span>
+<b>Settings</b>
+
+</a>
+
+
+</aside>
+
+
+
+<main class="page">
+
+
+<div class="settings-header">
+
+<h1>
+Settings
+</h1>
+
+<p>
+Customize your WebTube AI experience.
+</p>
+
+</div>
+
+
+<div class="settings-box">
+
+
+<div class="setting">
+
+<div class="setting-left">
+
+<h3>
+Autoplay
+</h3>
+
+<p>
+Automatically play videos.
+</p>
+
+</div>
+
+<input
+class="switch"
+type="checkbox"
+checked
+onchange="saveSetting('autoplay',this.checked)">
+
+</div>
+
+
+
+<div class="setting">
+
+<div class="setting-left">
+
+<h3>
+Notifications
+</h3>
+
+<p>
+Receive notifications from channels.
+</p>
+
+</div>
+
+<input
+class="switch"
+type="checkbox"
+checked
+onchange="saveSetting('notifications',this.checked)">
+
+</div>
+
+
+
+<div class="setting">
+
+<div class="setting-left">
+
+<h3>
+Shorts Autoplay
+</h3>
+
+<p>
+Automatically play the next Short.
+</p>
+
+</div>
+
+<input
+class="switch"
+type="checkbox"
+checked
+onchange="saveSetting('shortsAutoplay',this.checked)">
+
+</div>
+
+
+
+<div class="setting">
+
+<div class="setting-left">
+
+<h3>
+Restricted Mode
+</h3>
+
+<p>
+Limit potentially mature content.
+</p>
+
+</div>
+
+<input
+class="switch"
+type="checkbox"
+onchange="saveSetting('restricted',this.checked)">
+
+</div>
+
+
+
+<div class="setting">
+
+<div class="setting-left">
+
+<h3>
+Language
+</h3>
+
+<p>
+Choose your WebTube language.
+</p>
+
+</div>
+
+<select
+onchange="saveSetting('language',this.value)">
+
+<option>English</option>
+<option>Urdu</option>
+
+</select>
+
+</div>
+
+
+
+<div class="setting">
+
+<div class="setting-left">
+
+<h3>
+Video Quality
+</h3>
+
+<p>
+Default playback quality.
+</p>
+
+</div>
+
+<select
+onchange="saveSetting('quality',this.value)">
+
+<option>Auto</option>
+<option>1080p</option>
+<option>720p</option>
+<option>480p</option>
+
+</select>
+
+</div>
+
+
+
+<div class="setting">
+
+<div class="setting-left">
+
+<h3>
+Download Quality
+</h3>
+
+<p>
+Quality used for downloads.
+</p>
+
+</div>
+
+<select
+onchange="saveSetting('downloadQuality',this.value)">
+
+<option>High</option>
+<option>Medium</option>
+<option>Low</option>
+
+</select>
+
+</div>
+
+
+
+<div class="setting">
+
+<div class="setting-left">
+
+<h3>
+Dark Theme
+</h3>
+
+<p>
+WebTube AI black theme.
+</p>
+
+</div>
+
+<input
+class="switch"
+type="checkbox"
+checked
+disabled>
+
+</div>
+
+
+</div>
+
+
+
+<div class="account-box">
+
+<h2>
+Account & Privacy
+</h2>
+
+<button
+class="account-button"
+onclick="showSettingMessage('Profile opened')">
+
+Profile
+
+</button>
+
+
+<button
+class="account-button"
+onclick="showSettingMessage('Privacy settings opened')">
+
+Privacy
+
+</button>
+
+
+<button
+class="account-button"
+onclick="clearAllData()">
+
+Clear Data
+
+</button>
+
+</div>
+
+
+</main>
+
+
+<div id="toast"></div>
+
+
+<script src="script.js"></script>
+
+
+<script>
+
+
+function saveSetting(name,value){
+
+localStorage.setItem(
+"webtube_"+name,
+value
+);
+
+showSettingMessage(
+"Setting saved"
+);
+
+}
+
+
+function showSettingMessage(text){
+
+const toast =
+document.getElementById(
+"toast"
+);
+
+toast.innerText=text;
+
+toast.style.display="block";
+
+setTimeout(()=>{
+
+toast.style.display="none";
+
+},1800);
+
+}
+
+
+function clearAllData(){
+
+if(
+confirm(
+"Clear WebTube history, downloads and saved settings?"
+)
+){
+
+localStorage.clear();
+
+showSettingMessage(
+"All data cleared"
+);
+
+}
+
+}
+
+
+function notify(){
+
+showSettingMessage(
+"No new notifications"
+);
+
+}
+
+
+</script>
+
+</body>
+</html>

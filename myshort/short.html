@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>WebTube Shorts</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+
+
+<body class="shorts-body">
+
+
+<header class="short-header">
+
+<a href="index.html"
+class="logo">
+
+<span class="logo-mark">▶</span>
+WebTube
+
+</a>
+
+<div class="short-search">
+
+<input
+id="shortSearch"
+placeholder="Search">
+
+<button onclick="shortSearch()">
+⌕
+</button>
+
+</div>
+
+<a href="settings.html"
+class="circle">
+●
+</a>
+
+</header>
+
+
+<div class="shorts-container">
+
+
+<!-- SHORT 1 -->
+
+<section class="short">
+
+<video
+class="short-video"
+src="videos/short1.mp4"
+loop
+playsinline
+autoplay
+muted>
+</video>
+
+
+<div class="short-gradient"></div>
+
+
+<div class="short-info">
+
+<h2>AI Future</h2>
+
+<p>
+@WebTubeAI
+</p>
+
+<p>
+Discover the future with artificial intelligence.
+</p>
+
+<button
+class="follow"
+onclick="subscribeShort(this)">
+Subscribe
+</button>
+
+</div>
+
+
+<div class="short-actions">
+
+<button
+onclick="shortLike(this)"
+class="short-action">
+<span>♡</span>
+<small>Like</small>
+</button>
+
+<button
+onclick="shortDislike(this)"
+class="short-action">
+<span>⌄</span>
+<small>Dislike</small>
+</button>
+
+<button
+onclick="openComments()"
+class="short-action">
+<span>▢</span>
+<small>Comment</small>
+</button>
+
+<button
+onclick="shortShare()"
+class="short-action">
+<span>↗</span>
+<small>Share</small>
+</button>
+
+<button
+onclick="shortSave(this)"
+class="short-action">
+<span>◇</span>
+<small>Save</small>
+</button>
+
+<button
+onclick="shortDownload(this)"
+class="short-action">
+<span>↓</span>
+<small>Download</small>
+</button>
+
+</div>
+
+
+<button
+class="sound"
+onclick="toggleSound(this)">
+🔇
+</button>
+
+</section>
+
+
+
+<!-- SHORT 2 -->
+
+<section class="short">
+
+<video
+class="short-video"
+src="videos/short2.mp4"
+loop
+playsinline
+autoplay
+muted>
+</video>
+
+
+<div class="short-gradient"></div>
+
+
+<div class="short-info">
+
+<h2>AI Technology</h2>
+
+<p>@TechAI</p>
+
+<p>
+The next generation of technology.
+</p>
+
+<button
+class="follow"
+onclick="subscribeShort(this)">
+Subscribe
+</button>
+
+</div>
+
+
+<div class="short-actions">
+
+<button
+onclick="shortLike(this)"
+class="short-action">
+
+<span>♡</span>
+<small>Like</small>
+
+</button>
+
+<button
+onclick="shortDislike(this)"
+class="short-action">
+
+<span>⌄</span>
+<small>Dislike</small>
+
+</button>
+
+<button
+onclick="openComments()"
+class="short-action">
+
+<span>▢</span>
+<small>Comment</small>
+
+</button>
+
+<button
+onclick="shortShare()"
+class="short-action">
+
+<span>↗</span>
+<small>Share</small>
+
+</button>
+
+<button
+onclick="shortSave(this)"
+class="short-action">
+
+<span>◇</span>
+<small>Save</small>
+
+</button>
+
+<button
+onclick="shortDownload(this)"
+class="short-action">
+
+<span>↓</span>
+<small>Download</small>
+
+</button>
+
+</div>
+
+
+<button
+class="sound"
+onclick="toggleSound(this)">
+🔇
+</button>
+
+</section>
+
+
+
+<!-- SHORT 3 -->
+
+<section class="short">
+
+<video
+class="short-video"
+src="videos/short3.mp4"
+loop
+playsinline
+autoplay
+muted>
+</video>
+
+
+<div class="short-gradient"></div>
+
+
+<div class="short-info">
+
+<h2>Future World</h2>
+
+<p>@FutureAI</p>
+
+<p>
+A new world powered by intelligent systems.
+</p>
+
+<button
+class="follow"
+onclick="subscribeShort(this)">
+Subscribe
+</button>
+
+</div>
+
+
+<div class="short-actions">
+
+<button
+onclick="shortLike(this)"
+class="short-action">
+<span>♡</span>
+<small>Like</small>
+</button>
+
+<button
+onclick="shortDislike(this)"
+class="short-action">
+<span>⌄</span>
+<small>Dislike</small>
+</button>
+
+<button
+onclick="openComments()"
+class="short-action">
+<span>▢</span>
+<small>Comment</small>
+</button>
+
+<button
+onclick="shortShare()"
+class="short-action">
+<span>↗</span>
+<small>Share</small>
+</button>
+
+<button
+onclick="shortSave(this)"
+class="short-action">
+<span>◇</span>
+<small>Save</small>
+</button>
+
+<button
+onclick="shortDownload(this)"
+class="short-action">
+<span>↓</span>
+<small>Download</small>
+</button>
+
+</div>
+
+
+<button
+class="sound"
+onclick="toggleSound(this)">
+🔇
+</button>
+
+</section>
+
+
+
+<!-- SHORT 4 -->
+
+<section class="short">
+
+<video
+class="short-video"
+src="videos/short4.mp4"
+loop
+playsinline
+autoplay
+muted>
+</video>
+
+
+<div class="short-gradient"></div>
+
+
+<div class="short-info">
+
+<h2>AI Creation</h2>
+
+<p>@CreativeAI</p>
+
+<p>
+Create something impossible.
+</p>
+
+<button
+class="follow"
+onclick="subscribeShort(this)">
+Subscribe
+</button>
+
+</div>
+
+
+<div class="short-actions">
+
+<button
+onclick="shortLike(this)"
+class="short-action">
+<span>♡</span>
+<small>Like</small>
+</button>
+
+<button
+onclick="shortDislike(this)"
+class="short-action">
+<span>⌄</span>
+<small>Dislike</small>
+</button>
+
+<button
+onclick="openComments()"
+class="short-action">
+<span>▢</span>
+<small>Comment</small>
+</button>
+
+<button
+onclick="shortShare()"
+class="short-action">
+<span>↗</span>
+<small>Share</small>
+</button>
+
+<button
+onclick="shortSave(this)"
+class="short-action">
+<span>◇</span>
+<small>Save</small>
+</button>
+
+<button
+onclick="shortDownload(this)"
+class="short-action">
+<span>↓</span>
+<small>Download</small>
+</button>
+
+</div>
+
+
+<button
+class="sound"
+onclick="toggleSound(this)">
+🔇
+</button>
+
+</section>
+
+
+</div>
+
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

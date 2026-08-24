@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebTube AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+<a href="index.html" class="logo">
+    <span class="logo-mark">▶</span>
+    WebTube
+</a>
+
+<div class="search">
+    <input id="searchInput" type="text" placeholder="Search">
+    <button onclick="searchWeb()">⌕</button>
+</div>
+
+<div class="top-buttons">
+    <button class="circle" onclick="openUpload()">＋</button>
+    <button class="circle" onclick="notify()">♧</button>
+    <a href="settings.html" class="circle">●</a>
+</div>
+
+</header>
+
+
+<aside class="sidebar">
+
+<a href="index.html" class="nav active">
+    <span>⌂</span>
+    <b>Home</b>
+</a>
+
+<a href="shorts.html" class="nav">
+    <span>▷</span>
+    <b>Shorts</b>
+</a>
+
+<a href="history.html" class="nav">
+    <span>◷</span>
+    <b>History</b>
+</a>
+
+<a href="downloads.html" class="nav">
+    <span>↓</span>
+    <b>Downloads</b>
+</a>
+
+<a href="settings.html" class="nav">
+    <span>⚙</span>
+    <b>Settings</b>
+</a>
+
+</aside>
+
+
+<main class="home">
+
+<div class="categories">
+
+<button class="cat active">All</button>
+<button class="cat">AI</button>
+<button class="cat">Music</button>
+<button class="cat">Gaming</button>
+<button class="cat">News</button>
+<button class="cat">Technology</button>
+<button class="cat">Fashion</button>
+
+</div>
+
+
+<section class="hero">
+
+<div>
+
+<p class="small-title">NEXT GENERATION VIDEO</p>
+
+<h1>
+Welcome to
+<span>WebTube AI</span>
+</h1>
+
+<p>
+Watch, share and discover short videos
+in a modern AI-inspired experience.
+</p>
+
+<a href="shorts.html" class="watch-button">
+Watch Shorts
+</a>
+
+</div>
+
+</section>
+
+
+<h2 class="section-title">
+AI Shorts
+</h2>
+
+
+<div class="short-grid">
+
+<a href="shorts.html" class="short-card">
+<div class="short-image">
+<video muted autoplay loop playsinline src="videos/short1.mp4"></video>
+</div>
+<p>AI Future</p>
+</a>
+
+<a href="shorts.html" class="short-card">
+<div class="short-image">
+<video muted autoplay loop playsinline src="videos/short2.mp4"></video>
+</div>
+<p>AI Technology</p>
+</a>
+
+<a href="shorts.html" class="short-card">
+<div class="short-image">
+<video muted autoplay loop playsinline src="videos/short3.mp4"></video>
+</div>
+<p>Future World</p>
+</a>
+
+<a href="shorts.html" class="short-card">
+<div class="short-image">
+<video muted autoplay loop playsinline src="videos/short4.mp4"></video>
+</div>
+<p>AI Creation</p>
+</a>
+
+</div>
+
+</main>
+
+
+<input
+type="file"
+id="uploadInput"
+accept="video/*"
+hidden
+onchange="uploadVideo(this)"
+>
+
+
+<div id="toast"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

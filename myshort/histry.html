@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>History - WebTube AI</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.page{
+    margin-left:230px;
+    padding:35px;
+    max-width:1200px;
+}
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.page-header h1{
+    font-size:32px;
+}
+
+.clear-btn{
+    background:#fff;
+    color:#000;
+    border:0;
+    padding:11px 20px;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.history-card{
+    display:flex;
+    gap:18px;
+    padding:15px;
+    margin-bottom:15px;
+    background:#090909;
+    border:1px solid #292929;
+    border-radius:14px;
+    transition:.2s;
+}
+
+.history-card:hover{
+    border-color:#777;
+}
+
+.history-thumb{
+    width:220px;
+    aspect-ratio:16/9;
+    object-fit:cover;
+    background:#111;
+    border-radius:10px;
+}
+
+.history-info{
+    padding-top:5px;
+}
+
+.history-info h3{
+    margin-bottom:8px;
+}
+
+.history-info p{
+    color:#888;
+    font-size:13px;
+}
+
+.empty-history{
+    text-align:center;
+    padding:100px 20px;
+    color:#777;
+}
+
+@media(max-width:850px){
+
+.page{
+    margin-left:65px;
+    padding:20px;
+}
+
+.history-thumb{
+    width:170px;
+}
+
+}
+
+@media(max-width:600px){
+
+.history-card{
+    display:block;
+}
+
+.history-thumb{
+    width:100%;
+}
+
+.page-header h1{
+    font-size:25px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+<a href="index.html" class="logo">
+<span class="logo-mark">▶</span>
+WebTube
+</a>
+
+<div class="search">
+<input placeholder="Search">
+<button onclick="location.href='index.html'">⌕</button>
+</div>
+
+<div class="top-buttons">
+
+<button class="circle"
+onclick="notify()">
+♧
+</button>
+
+<a href="settings.html"
+class="circle">
+●
+</a>
+
+</div>
+
+</header>
+
+
+<aside class="sidebar">
+
+<a href="index.html" class="nav">
+<span>⌂</span>
+<b>Home</b>
+</a>
+
+<a href="shorts.html" class="nav">
+<span>▷</span>
+<b>Shorts</b>
+</a>
+
+<a href="history.html" class="nav active">
+<span>◷</span>
+<b>History</b>
+</a>
+
+<a href="downloads.html" class="nav">
+<span>↓</span>
+<b>Downloads</b>
+</a>
+
+<a href="settings.html" class="nav">
+<span>⚙</span>
+<b>Settings</b>
+</a>
+
+</aside>
+
+
+<main class="page">
+
+<div class="page-header">
+
+<h1>Watch History</h1>
+
+<button class="clear-btn"
+onclick="clearHistory()">
+Clear History
+</button>
+
+</div>
+
+
+<div id="historyList"></div>
+
+</main>
+
+
+<div id="toast"></div>
+
+
+<script src="script.js"></script>
+
+<script>
+
+const historyData =
+JSON.parse(
+localStorage.getItem("webtubeHistory")
+) || [];
+
+
+const historyList =
+document.getElementById("historyList");
+
+
+function renderHistory(){
+
+if(historyData.length===0){
+
+historyList.innerHTML=`
+
+<div class="empty-history">
+
+<h2>No watch history</h2>
+
+<p>
+Videos you watch will appear here.
+</p>
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+historyList.innerHTML="";
+
+
+historyData.forEach((video,index)=>{
+
+const card=
+document.createElement("div");
+
+card.className="history-card";
+
+card.innerHTML=`
+
+<img
+class="history-thumb"
+src="videos/short${(index%4)+1}.mp4"
+onerror="this.style.display='none'"
+>
+
+<div class="history-info">
+
+<h3>${video}</h3>
+
+<p>
+WebTube AI • Watched recently
+</p>
+
+</div>
+
+`;
+
+historyList.appendChild(card);
+
+});
+
+}
+
+
+function clearHistory(){
+
+localStorage.removeItem(
+"webtubeHistory"
+);
+
+historyList.innerHTML=`
+
+<div class="empty-history">
+
+<h2>History cleared</h2>
+
+<p>Your watch history is now empty.</p>
+
+</div>
+
+`;
+
+}
+
+
+renderHistory();
+
+</script>
+
+</body>
+</html>
